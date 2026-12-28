@@ -8,3 +8,9 @@
 __pycache__/
 .ipynb_checkpoints/
 .vscode/
+# Temp notebooks in root (duplicates)
+/case1_titanic.ipynb
+/case1_titanic_clean.ipynb
+/case1_titanic_v2.ipynb
+/case2_fashion_mnist_pipeline.ipynb
+/Лаба_1.ipynb

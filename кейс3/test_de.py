@@ -1,4 +1,3 @@
-"""Tests for Differential Evolution optimizer."""
 import numpy as np
 import os
 import sys
