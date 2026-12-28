@@ -1,0 +1,51 @@
+=== РЕЗУЛЬТАТЫ КЕЙСА 1: TITANIC ===
+Датасет: train.csv (891 пассажиров, 12 признаков)
+Цель: предсказание выживания (Survived)
+
+--- 1. ОБРАБОТКА ДАННЫХ ---
+- Удаление дубликатов: 0
+- Заполнение пропусков Age: медиана по группам (Pclass, Sex, Title)
+- Заполнение пропусков Embarked: мода по Pclass
+- Категориальные признаки: OneHot Encoding
+- Числовые признаки: StandardScaler
+- Созданы признаки: Title (из Name), Deck (из Cabin), FamilySize, IsAlone, Fare_log
+
+--- 2. СРАВНЕНИЕ 6 КЛАССИФИКАТОРОВ (5-fold Stratified CV) ---
+Модель              Accuracy  Precision  Recall    F1       ROC-AUC
+---------------------------------------------------------------
+GradientBoosting     0.8406    0.8407    0.7222    0.7766    0.8786
+LogisticRegression   0.8328    0.7931    0.7630    0.7773    0.8746
+RandomForest         0.8316    0.8221    0.7163    0.7653    0.8764
+ExtraTrees           0.8271    0.8338    0.6871    0.7522    0.8762
+DecisionTree         0.8182    0.7786    0.7364    0.7552    0.8445
+KNN                  0.8205    0.8082    0.6989    0.7489    0.8665
+
+--- 3. АНСАМБЛЬ (VotingClassifier, soft voting, топ-3) ---
+Accuracy:  0.8429
+F1:        0.7874
+ROC-AUC:   0.8820
+
+--- 4. ЛУЧШИЕ ПРИЗНАКИ (Permutation Importance) ---
+1. Sex          (0.1425)
+2. Title        (0.1385)
+3. Age          (0.0340)
+4. SibSp        (0.0264)
+5. Pclass       (0.0229)
+6. FamilySize   (0.0193)
+7. Fare_log     (0.0107)
+8. Deck         (0.0102)
+9. Parch        (0.0030)
+10. Embarked    (0.0030)
+11. IsAlone     (0.0001)
+
+--- 5. АНАЛИЗ ОШИБОК (OOF Confusion Matrix, LogisticRegression) ---
+              precision    recall  f1-score
+Погиб (0)       0.856      0.878     0.867
+Выжил (1)       0.796      0.763     0.779
+
+Accuracy:       0.834
+Macro avg F1:   0.823
+Weighted avg F1: 0.833
+
+False Positive (FP, ошибочно предсказано выживание): 67
+False Negative (FN, пропущено выживших): 81

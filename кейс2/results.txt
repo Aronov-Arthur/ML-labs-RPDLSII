@@ -1,0 +1,40 @@
+=== РЕЗУЛЬТАТЫ КЕЙСА 2: FASHION-MNIST ===
+Датасет: Fashion-MNIST (Kaggle, 60000 train / 10000 test, 28x28 пикселей)
+Задача: многоклассовая классификация (10 классов одежды)
+
+--- 1. КОМАНДЫ ЗАПУСКА ---
+
+Обучение:
+python mnist.py --mode train --dataset fashion-mnist_train.csv --model model.pkl
+
+Инференс:
+python mnist.py --mode inference --dataset fashion-mnist_test.csv --input fashion-mnist_test.csv --output predictions.csv --model model.pkl
+
+Оценка:
+python evaluate.py --ground-truth fashion-mnist_test.csv --predictions predictions.csv --model model.pkl
+
+--- 2. МОДЕЛЬ ---
+Алгоритм: LightGBM (Pipeline)
+Scaling: MinMaxScaler
+Параметры: n_estimators=150, learning_rate=0.12, num_leaves=31, max_bin=63, early_stopping(20)
+Кросс-валидация: StratifiedKFold (3 фолда)
+
+--- 3. РЕЗУЛЬТАТЫ КРОСС-ВАЛИДАЦИИ ---
+Fold 1: 0.8945
+Fold 2: 0.8885
+Fold 3: 0.8809
+
+--- 4. ФИНАЛЬНЫЕ МЕТРИКИ (тестовый датасет 10000) ---
+Accuracy:      0.9097
+F1 macro:      0.9094
+F1 weighted:   0.9094
+
+--- 5. ГРАФИКИ ---
+- confusion_matrix.png — матрица ошибок
+- roc_pr_curves.png — ROC и PR кривые (One-vs-Rest)
+- shap_summary.png — SHAP summary plot
+
+--- 6. ВЫВОДЫ ---
+- LightGBM с облегчёнными параметрами (150 деревьев, 3 фолда) даёт 90.97% accuracy
+- ROC/PR кривые для каждого из 10 классов
+- SHAP анализ показывает наиболее важные пиксели для классификации

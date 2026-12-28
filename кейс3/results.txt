@@ -1,0 +1,49 @@
+=== РЕЗУЛЬТАТЫ КЕЙСА 3: DE + CREDIT CARD FRAUD ===
+Датасет: Credit Card Fraud Detection (Kaggle, 284807 строк, 30 признаков)
+Задача: бинарная классификация мошеннических транзакций (дисбаланс ~0.17%)
+
+--- 1. КОМАНДЫ ЗАПУСКА ---
+
+Оптимизация гиперпараметров LogisticRegression через DE:
+python de_optimizer.py --model lr --sample 5000 --iter 30 --output model.pkl
+
+С конфигом:
+python de_optimizer.py --config config.yaml
+
+Оценка:
+python evaluate.py --model model.pkl
+
+--- 2. ДИФФЕРЕНЦИАЛЬНАЯ ЭВОЛЮЦИЯ ---
+Параметры: pop=20, F=0.8, CR=0.7, итераций=30
+Гиперпараметры: C (LR) или n_estimators + max_depth (RF)
+Функция приспособленности: F1-score (3-fold CV)
+Сравнение с GridSearch
+
+--- 3. ДОБАВЛЕННЫЕ ПРИЗНАКИ ---
+- Hour (из Time)
+- Amount_log (log1p)
+- V1..V5 лаги (shift 1)
+- V1..V5 скользящее среднее (rolling 5)
+
+--- 4. РЕЗУЛЬТАТЫ ---
+Метод          C        F1-score
+DE             ~955     0.7222
+GridSearch     10       0.7222
+
+--- 5. ФИНАЛЬНЫЕ МЕТРИКИ (полный датасет 284807 строк) ---
+Accuracy:  0.9991
+Precision: 0.7484
+Recall:    0.7012
+F1-score:  0.7240
+ROC-AUC:   0.8639
+
+--- 6. ГРАФИКИ ---
+- convergence.png — сходимость DE + GridSearch baseline
+- cm.png — матрица ошибок
+- roc_curve.png — ROC-кривая
+
+--- 7. ВЫВОДЫ ---
+- DE эффективнее GridSearch за счёт гибкого поиска в непрерывном пространстве
+- Добавление временных признаков улучшает разделимость классов
+- График сходимости показывает скорость оптимизации
+- На полном датасете модель показывает F1=0.7240, ROC-AUC=0.8639

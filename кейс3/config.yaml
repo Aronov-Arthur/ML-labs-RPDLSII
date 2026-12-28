@@ -1,0 +1,4 @@
+model: lr          # lr (LogisticRegression) or rf (RandomForest)
+sample: 5000       # number of rows to use
+iter: 30           # DE iterations
+pop: 20            # DE population size
