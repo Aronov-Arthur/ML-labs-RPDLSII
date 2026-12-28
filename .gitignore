@@ -4,9 +4,6 @@
 # Datasets (auto-downloaded via kagglehub)
 *.csv
 
-# Images/plots
-*.png
-
 # Python cache
 __pycache__/
 .ipynb_checkpoints/
