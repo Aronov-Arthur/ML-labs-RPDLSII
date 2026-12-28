@@ -10,6 +10,7 @@ from sklearn.model_selection import StratifiedKFold
 
 
 def ensure_dataset():
+    """Auto-download Fashion-MNIST from Kaggle if CSV files are missing."""
     if os.path.exists('fashion-mnist_train.csv') and os.path.exists('fashion-mnist_test.csv'):
         return
     print('Downloading Fashion-MNIST from Kaggle...')
