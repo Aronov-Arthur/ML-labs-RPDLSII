@@ -18,20 +18,54 @@
 └── model.pkl            # Сериализованная модель
 ```
 
-## Команды запуска
+## Примеры запуска и результаты
 
+### 1. Оптимизация гиперпараметров через DE
 ```bash
-# Оптимизация гиперпараметров LogisticRegression через DE
 python de_optimizer.py --model lr --sample 5000 --iter 30 --output model.pkl
+```
 
-# С конфигом
-python de_optimizer.py --config config.yaml
-
-# Оценка модели на полном датасете
+### 2. Оценка модели
+```bash
 python evaluate.py --model model.pkl --data creditcard.csv
+```
 
-# Запуск тестов
+Вывод:
+```
+=== METRICS ===
+Accuracy:  0.9991
+Precision: 0.7484
+Recall:    0.7012
+F1-score:  0.7240
+ROC-AUC:   0.8639
+
+=== CLASSIFICATION REPORT ===
+              precision    recall  f1-score   support
+
+       Legit     0.9995    0.9996    0.9995    284315
+       Fraud     0.7484    0.7012    0.7240       492
+
+    accuracy                         0.9991    284807
+   macro avg     0.8739    0.8504    0.8618    284807
+weighted avg     0.9990    0.9991    0.9991    284807
+
+Saved: cm.png
+Saved: roc_curve.png
+```
+
+### 3. Тесты
+```bash
 python test_de.py
+```
+
+Вывод:
+```
+Results: 9 passed, 0 failed out of 9
+```
+
+### 4. С конфигом
+```bash
+python de_optimizer.py --config config.yaml
 ```
 
 ## Реализация ядра DE
