@@ -2,6 +2,9 @@ import argparse
 import numpy as np
 import pandas as pd
 import pickle
+import os
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_score,
                                confusion_matrix, ConfusionMatrixDisplay, roc_auc_score,
@@ -24,7 +27,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model', required=True)
     parser.add_argument('--data', default='creditcard.csv')
+    parser.add_argument('--outdir', default='.')
     args = parser.parse_args()
+
+    outdir = os.path.abspath(args.outdir)
+    os.makedirs(outdir, exist_ok=True)
 
     df = pd.read_csv(args.data)
     df = add_time_features(df)
@@ -53,7 +60,8 @@ def main():
     if y_proba is not None:
         print(f'ROC-AUC:   {roc_auc_score(y, y_proba):.4f}')
 
-    print('\n=== CLASSIFICATION REPORT ===')
+    print()
+    print('=== CLASSIFICATION REPORT ===')
     print(classification_report(y, y_pred, target_names=['Legit', 'Fraud'], digits=4))
 
     cm = confusion_matrix(y, y_pred)
@@ -62,9 +70,10 @@ def main():
         ax=ax, cmap='Blues', values_format='d')
     ax.set_title('Confusion Matrix')
     plt.tight_layout()
-    plt.savefig('cm.png', dpi=150)
+    cm_path = os.path.join(outdir, 'cm.png')
+    plt.savefig(cm_path, dpi=150)
     plt.close()
-    print('\nSaved: cm.png')
+    print(f'Saved: {cm_path}')
 
     if y_proba is not None:
         fpr, tpr, _ = roc_curve(y, y_proba)
@@ -77,9 +86,10 @@ def main():
         plt.title('ROC Curve')
         plt.legend()
         plt.tight_layout()
-        plt.savefig('roc_curve.png', dpi=150)
+        roc_path = os.path.join(outdir, 'roc_curve.png')
+        plt.savefig(roc_path, dpi=150)
         plt.close()
-        print('Saved: roc_curve.png')
+        print(f'Saved: {roc_path}')
 
 
 if __name__ == '__main__':
